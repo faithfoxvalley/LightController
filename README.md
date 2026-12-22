@@ -4,7 +4,7 @@ A simple programmable DMX lighting controller with support for ProPresenter medi
 
 ## Requirements
 
-- A midi interface to connect to ProPresenter
+- A midi interface to connect to ProPresenter version 21.4.2 or lower
 - The ProPresenter network API enabled (for media)
 - A usb DMX device (tested with ENTTEC Open DMX and ENTTEC Pro DMX devices)
 
