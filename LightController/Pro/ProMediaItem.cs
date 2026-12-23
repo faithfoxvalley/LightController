@@ -182,21 +182,23 @@ public class ProMediaItem
     {
         using MemoryStream ms = new MemoryStream();
 
-        await FFMpegArguments
+        var result = await FFMpegArguments
             .FromFileInput(input, false, options =>
             {
                 if (time > TimeSpan.Zero)
-                    options.Seek(time);
+                    options.WithStartTime(time);
             })
             .OutputToPipe(new StreamPipeSink(ms), options => options
-                .SelectStream(0)
-                .WithVideoCodec(VideoCodec.Image.Png)
-                .WithFrameOutputCount(1)
-                .Resize(size)
-                .ForcePixelFormat("rgb24")
-                .ForceFormat("rawvideo"))
-            .CancellableThrough(cancelToken)
-            .ProcessAsynchronously(true);
+                .WithMap(0) // Output all of input file
+                .WithVideoCodec(VideoCodec.Image.Png) // Output PNG
+                .WithFrameCount(1) // Output only 1 frame
+                .WithVideoFilters(f => f.Scale(size)) // Resize output
+                .WithPixelFormat("rgb24") // rgb 8 bit format
+                .ForceFormat("rawvideo")) // output raw bytes
+            .CancellableThrough(cancelToken, gracePeriod: TimeSpan.Zero)
+            .ProcessAsynchronously(true, cancellationToken: cancelToken);
+        if (!result.Success)
+            throw new ApplicationException("FFMpeg process did not succeed");
 
         ms.Position = 0;
 
