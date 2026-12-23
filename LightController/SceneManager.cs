@@ -55,7 +55,7 @@ public class SceneManager
                 Log.Warn("No Midi devices found!");
                 break;
 #else
-                ErrorBox.ExitOnCancel("No Midi devices found. Press OK to try again or Cancel to exit.");
+                ErrorBox.AskRetryFatal("No Midi devices found. Press Retry to try again or Cancel to exit.");
 #endif
             }
         }

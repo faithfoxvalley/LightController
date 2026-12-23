@@ -91,7 +91,7 @@ public class ProPresenter
         if (status.audio_only)
             throw new HttpRequestException("ProPresenter media is audio only");
         if (string.IsNullOrWhiteSpace(status.name))
-            throw new HttpRequestException("No ProPresenter media available");
+            throw new HttpRequestException("ProPresenter did not provide a media name");
         mediaName = status.name;
 
         MediaLibrary library;
